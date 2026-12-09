@@ -289,7 +289,7 @@ function initSlides() {
 // 4. TRAILER scroll reveal + autoplay
 // ═══════════════════════════════════════════════════════════════
 
-const TRAILER_ID = 'cmlITg5xIb0';
+const TRAILER_ID = '8QxCZm1_xLI';
 function trailerSrc(extra) {
   const origin = location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '';
   return 'https://www.youtube.com/embed/' + TRAILER_ID + '?rel=0&modestbranding=1&playsinline=1&enablejsapi=1' + origin + (extra || '');
