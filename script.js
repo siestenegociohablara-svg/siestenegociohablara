@@ -147,7 +147,9 @@ const socialPosts = [
   { id:3, usuario:'@si.este.negocio.h', plataforma:'tiktok', link:'https://vt.tiktok.com/ZSgtk1xAv/', embed:'https://www.tiktok.com/player/v1/7690403531345448213?embed_from=oembed&music_info=1&description=1&autoplay=0&muted=1' },
   { id:4, usuario: '@siestenegociohablara',plataforma: 'instagram', link: 'https://www.instagram.com/p/DfVz_iQDCzk/', embed: 'https://www.instagram.com/p/DfVz_iQDCzk/embed/'},
   { id:5, usuario: '@si.este.negocio.h',plataforma: 'tiktok', link: 'https://vt.tiktok.com/ZSp86Vo6K/', embed: 'https://www.tiktok.com/player/v1/7704122364010794241?embed_from=oembed&music_info=1&description=1&autoplay=0&muted=1'},
-  { id:7, usuario:'@siestenegociohablara', plataforma:'instagram', story:true, link:'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTMzNzIxMzIzNzU1OTk2?story_media_id=4023821731894514950_15263316818&vrfl=MWhqNTd3dnM4NWtuZg==' },
+ { id:11, usuario:'@siestenegociohablara', plataforma:'instagram', story:true, img:'/src/imports/historia_the_crew.jpg', link:'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTMzNzIxMzIzNzU1OTk2?story_media_id=4023821731894514950_15263316818&vrfl=MWhqNTd3dnM4NWtuZg==' },
+ 
+  
 
 
 ];
@@ -493,7 +495,7 @@ function renderProductos() {
     card.innerHTML = `<img src="${img}" alt="${prod.nombre}" draggable="false"/><div class="emp-item-name">${prod.nombre}</div>`;
     track.appendChild(card);
 
-    let sx = 0, sy = 0, moved = false, ghost = null, gw = 0, gh = 0;
+   let sx = 0, sy = 0, moved = false, armed = false, touch = false, ghost = null, gw = 0, gh = 0;
     const overBasket = (x, y) => {
       const r = basket.getBoundingClientRect();
       return x > r.left + r.width * .08 && x < r.right - r.width * .08 && y > r.top - 20 && y < r.bottom;
@@ -515,11 +517,16 @@ function renderProductos() {
     const dispose = () => { if (ghost) { ghost.remove(); ghost = null; } card.classList.remove('lifted'); };
     card.addEventListener('pointerdown', e => {
       if (card.classList.contains('dragging')) return;
-      card.setPointerCapture(e.pointerId);
-      sx = e.clientX; sy = e.clientY; moved = false;
-      card.classList.add('dragging');
+    sx = e.clientX; sy = e.clientY; moved = false; armed = true; touch = e.pointerType === 'touch';
+      if (!touch) { card.setPointerCapture(e.pointerId); card.classList.add('dragging'); }
     });
     card.addEventListener('pointermove', e => {
+        if (touch && armed && !moved) {
+        const dx = Math.abs(e.clientX - sx), dy = Math.abs(e.clientY - sy);
+        // Solo se selecciona el producto si el gesto es claramente vertical (hacia el carrito)
+        if (dy > 10 && dy > dx * 1.5) { card.setPointerCapture(e.pointerId); card.classList.add('dragging'); }
+        else if (dx > 6) armed = false;
+      }
       if (!card.classList.contains('dragging')) return;
       if (!moved && Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 6) { moved = true; startGhost(e); }
       if (!moved) return;
@@ -527,6 +534,7 @@ function renderProductos() {
       basket.classList.toggle('hot', overBasket(e.clientX, e.clientY));
     });
     const end = e => {
+      armed = false;
       if (!card.classList.contains('dragging')) return;
       card.classList.remove('dragging');
       basket.classList.remove('hot');
@@ -633,6 +641,7 @@ function initComunidad() {
       track.appendChild(a);
       return;
     }
+    
     if (post.embed) {
       a.classList.add('marquee-card-embed');
       const platformName = post.plataforma === 'tiktok' ? 'TikTok' : 'Instagram';
