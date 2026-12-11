@@ -1445,7 +1445,8 @@ button { cursor: pointer; }
   .trailer-synopsis { margin-bottom: 0; }
 
   /* Emprendimientos */
-  #emprendimientos { padding-inline: 1rem; }
+   
+ #emprendimientos { padding-inline: 1rem; }
   #emprendimientos .section-heading {
     max-width: 100%;
     font-size: clamp(2rem, 10vw, 2.65rem);
@@ -1491,8 +1492,12 @@ button { cursor: pointer; }
   }
   #emprendimientos .emp-profile-links i { width: 13px; height: 13px; }
   #cat-filters { margin-top: 0; }
-  .emp-items { height: 205px; }
-  .emp-products-track { gap: .65rem; }
+  .emp-items { height: 205px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; touch-action: pan-x; }
+  .emp-items::-webkit-scrollbar { display: none; }
+  .emp-products-track { gap: .65rem; animation: none; transform: none; }
+  .emp-item { touch-action: pan-x; -webkit-tap-highlight-color: transparent; outline: none; }
+  .emp-item:hover { --s: 1; }
+  .emp-item:hover img { filter: none; }
   .emp-item,
   .emp-item .emp-ghost { flex-basis: 130px; width: 130px; }
   .emp-item-name { font-size: .78rem; padding: .35rem .7rem; }
